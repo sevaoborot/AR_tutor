@@ -351,6 +351,7 @@ GameObject:
   - component: {fileID: 1453489585}
   - component: {fileID: 1453489584}
   - component: {fileID: 1453489583}
+  - component: {fileID: 1453489588}
   m_Layer: 0
   m_Name: XR Origin (Mobile AR)
   m_TagString: Untagged
@@ -373,7 +374,7 @@ MonoBehaviour:
   <trackablesChanged>k__BackingField:
     m_PersistentCalls:
       m_Calls: []
-  m_RaycastPrefab: {fileID: 0}
+  m_RaycastPrefab: {fileID: 1549115645798252961, guid: 7f8cb867bda073547895d5b09967e119, type: 3}
 --- !u!114 &1453489584
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -389,7 +390,7 @@ MonoBehaviour:
   <trackablesChanged>k__BackingField:
     m_PersistentCalls:
       m_Calls: []
-  m_PlanePrefab: {fileID: 0}
+  m_PlanePrefab: {fileID: 9141945471985340174, guid: bc50758f4fc0dac479bb7e1ca3ef0c63, type: 3}
   m_DetectionMode: -1
 --- !u!114 &1453489585
 MonoBehaviour:
@@ -438,6 +439,19 @@ Transform:
   - {fileID: 559365468}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1453489588
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1453489582}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4714dda0dbda28f4a849414c975c8493, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ARPlaceCube
+  _raycastManager: {fileID: 1453489583}
 --- !u!1 &2104206691
 GameObject:
   m_ObjectHideFlags: 0
