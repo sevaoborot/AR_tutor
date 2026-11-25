@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.EnhancedTouch; // ???
 using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
 
@@ -11,10 +13,11 @@ public class ARPlaceCube : MonoBehaviour
 
     private bool _isPlacing = false;
 
-    private void Start()
-    {
-        
-    }
+    private void OnEnable() =>
+        EnhancedTouchSupport.Enable();
+
+    private void OnDisable() =>
+        EnhancedTouchSupport.Disable();
 
     private void Update()
     {
@@ -24,13 +27,40 @@ public class ARPlaceCube : MonoBehaviour
             return;
         }
 
-        if ((Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began || Input.GetMouseButtonDown(0)) && !_isPlacing) // TODO: rewrite it with New Input System; place editor testing in if_editor
+        //if ((Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began || Input.GetMouseButtonDown(0)) && !_isPlacing) // TODO: rewrite it with New Input System; place editor testing in if_editor
+        //{
+        //    _isPlacing = true;
+        //    if (Input.touchCount > 0)
+        //        PlaceObject(Input.GetTouch(0).position);
+        //    else
+        //        PlaceObject(Input.mousePosition);
+        //}
+
+        if (_isPlacing) return;
+
+        bool isPressed = false; //honestly i think this val. is лишний
+        Vector2 screenPosition = default; // same as Vector2.zero, in c# 7.1
+
+        //the code below is fine, but when ill work on a real project need to make an etry point for the input and not doing this shit
+        if (Touchscreen.current != null) 
+        {
+            var primaryTouch = Touchscreen.current.primaryTouch; //what is primary touch
+            if (primaryTouch.press.wasPressedThisFrame)
+            {
+                isPressed = true;
+                screenPosition = primaryTouch.position.ReadValue();
+            }
+        }
+        else if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            isPressed = true;
+            screenPosition = Mouse.current.position.ReadValue();
+        }
+
+        if (isPressed)
         {
             _isPlacing = true;
-            if (Input.touchCount > 0)
-                PlaceObject(Input.GetTouch(0).position);
-            else
-                PlaceObject(Input.mousePosition);
+            PlaceObject(screenPosition);
         }
     }
 
