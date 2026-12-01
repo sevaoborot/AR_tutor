@@ -11,9 +11,12 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/ARPlaneScene.unity
     guid: 0ab08bbb6f7a47e45a8350fae0050364
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/ImageTrackingScene.unity
     guid: 4f516c992f3ca1c42a0901e33e3ec1c2
+  - enabled: 1
+    path: Assets/Scenes/AROcclusionScene.unity
+    guid: c4eee63fe69e8524d9c612d9439fe73d
   m_configObjects:
     UnityEditor.XR.ARCore.ARCoreSettings: {fileID: 11400000, guid: 6ee72d15cf39dd748a13eac57397b9af, type: 2}
     UnityEditor.XR.ARKit.ARKitSettings: {fileID: 11400000, guid: 0465d33c6aee55f44b0237db8b0e0259, type: 2}
